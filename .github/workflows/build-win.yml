@@ -18,6 +18,8 @@ jobs:
 
       - name: Setup Rust 1.75
         uses: dtolnay/rust-toolchain@1.75.0
+        with:
+          components: rustfmt
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
