@@ -1,0 +1,43 @@
+name: Build Windows Custom EXE
+
+on:
+  workflow_dispatch:
+
+env:
+  RENDEZVOUS_SERVER: "125.133.62.75"
+  RS_PUB_KEY: "ntP9evUmnj4eOv6w6HugXqiaXasUB6e6e7CXn9UPhDA="
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Setup vcpkg and dependencies
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+          C:\vcpkg\bootstrap-vcpkg.bat
+          C:\vcpkg\vcpkg.exe install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
+
+      - name: Build RustDesk Windows
+        env:
+          VCPKG_ROOT: C:\vcpkg
+        run: |
+          python build.py --flutter --portable
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: EK-Remote-Support-Windows
+          path: flutter/build/windows/x64/runner/Release/*
