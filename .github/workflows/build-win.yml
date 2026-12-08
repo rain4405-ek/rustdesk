@@ -16,6 +16,16 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Custom Icon and Logo
+        shell: pwsh
+        run: |
+          if (Test-Path "res/icon.ico") {
+            Copy-Item "res/icon.ico" -Destination "flutter/windows/runner/resources/app_icon.ico" -Force
+          }
+          if (Test-Path "res/logo.svg") {
+            Copy-Item "res/logo.svg" -Destination "flutter/assets/logo.svg" -Force
+          }
+
       - name: Setup Rust 1.75
         uses: dtolnay/rust-toolchain@1.75.0
         with:
