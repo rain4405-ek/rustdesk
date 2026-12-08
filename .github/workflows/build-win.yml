@@ -21,9 +21,10 @@ jobs:
         with:
           components: rustfmt
 
-      - name: Setup Flutter
+      - name: Setup Flutter 3.24.5
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: "3.24.5"
           channel: stable
 
       - name: Setup vcpkg and dependencies
@@ -40,7 +41,7 @@ jobs:
       - name: Generate Flutter Rust Bridge
         working-directory: flutter
         run: |
-          flutter pub get
+          flutter pub get --enforce-lockfile
           flutter_rust_bridge_codegen --rust-input ../src/flutter_ffi.rs --dart-output ./lib/generated_bridge.dart --c-output ./macos/Runner/bridge_generated.h
 
       - name: Build RustDesk Windows
